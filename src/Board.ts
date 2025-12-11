@@ -1,5 +1,7 @@
 import { Space } from './types'
 
+export type Direction = 'RIGHT' | 'LEFT'
+
 export interface BoardInterface {
     readonly length: number
     readonly columns: number
@@ -54,5 +56,22 @@ export class Board implements BoardInterface {
 
     isLastColumn(space: Space): boolean {
         return (space + 1) % this._columns === 0
+    }
+
+    getAdjacentSpace(origin: Space, direction: Direction): Space | undefined {
+        switch (direction) {
+            case 'RIGHT': {
+                if (this.isLastColumn(origin)) {
+                    return undefined
+                }
+                return origin + 1
+            }
+            case 'LEFT': {
+                if (this.isFirstColumn(origin)) {
+                    return undefined
+                }
+                return origin - 1
+            }
+        }
     }
 }

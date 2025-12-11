@@ -1,4 +1,5 @@
 import { Board, BoardConfig, InsaneBoardValueError } from './Board'
+import { Space } from './types'
 
 describe('Board', () => {
 
@@ -41,6 +42,62 @@ describe('Board', () => {
                 // @ts-expect-error
                 board.columns = columns + 1
             }).toThrow('set property')
+        })
+
+        describe('referencing relative spaces', () => {
+            it('should return the adjecent space RIGHT', () => {
+                const origin = 0
+                const direction = 'RIGHT'
+                const actual = board.getAdjacentSpace(origin, direction)
+                const expected: Space = 1
+                expect(actual).toBe(expected)
+            })
+
+            it('should return the adjecent space LEFT', () => {
+                const origin = 1
+                const direction = 'LEFT'
+                const actual = board.getAdjacentSpace(origin, direction)
+                const expected: Space = 0
+                expect(actual).toBe(expected)
+            })
+
+            describe('edge cases', () => {
+                describe('origin in first column', () => {
+                    it('should return undefined from first row', () => {
+                        const origin = 0
+                        const direction = 'LEFT'
+                        const actual = board.getAdjacentSpace(origin, direction)
+                        const expected = undefined
+                        expect(actual).toBe(expected)
+                    })
+
+                    it('should return undefined from any row', () => {
+                        const origin = columns * 3  // First space in fourth row
+                        const direction = 'LEFT'
+                        const actual = board.getAdjacentSpace(origin, direction)
+                        const expected = undefined
+                        expect(actual).toBe(expected)
+                    })
+                })
+
+                describe('origin in last column', () => {
+                    it('should return undefined when last', () => {
+                        const origin = board.length - 1  // Last space on board
+                        const direction = 'RIGHT'
+                        const actual = board.getAdjacentSpace(origin, direction)
+                        const expected = undefined
+                        expect(actual).toBe(expected)
+                    })
+
+                    it('should return undefined for any last column space', () => {
+                        const origin = columns * 2 - 1  // Last space in third row
+                        const direction = 'RIGHT'
+                        const actual = board.getAdjacentSpace(origin, direction)
+                        const expected = undefined
+                        expect(actual).toBe(expected)
+                    })
+                })
+            })
         })
     })
 })
